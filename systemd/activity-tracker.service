@@ -1,0 +1,21 @@
+[Unit]
+Description=Employee Activity Tracker (Notion + Minecraft)
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/activity-tracker
+Environment="PATH=/opt/activity-tracker/venv/bin"
+ExecStart=/opt/activity-tracker/venv/bin/python3 /opt/activity-tracker/main.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+# Настройки безопасности
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
